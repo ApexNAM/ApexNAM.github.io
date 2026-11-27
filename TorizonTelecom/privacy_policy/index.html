@@ -33,6 +33,17 @@
         .privacy-content li { margin-bottom: 10px; }
         .privacy-content a { color: #ff7777; text-decoration: underline; text-underline-offset: 4px; }
         .privacy-content a:hover { color: #fff; }
+        .topbar, .languages { flex-wrap: wrap; }
+        .privacy-header h1 span { display: inline-block; }
+        /* 좁은 화면에서 긴 러시아어 낱말이 중간에서 끊기지 않게 */
+        [data-l="ru"] .privacy-header h1 { font-size: clamp(24px, 5vw, 48px); }
+        [data-l="ko"] { word-break: keep-all; }
+        /* Mulmaru 에는 한자가 없어 일본어·중국어는 글자가 섞이지 않게 시스템 글꼴을 쓴다 */
+        [lang="ja"] { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif; }
+        [lang="zh-Hans"] { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+        [lang="zh-Hant"] { font-family: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif; }
+        [data-l="ja"] .effective-date, [data-l="zh-Hans"] .effective-date, [data-l="zh-Hant"] .effective-date { font-family: inherit; }
+        [data-l="ja"] h1, [data-l="ja"] h2, [data-l="zh-Hans"] h1, [data-l="zh-Hans"] h2, [data-l="zh-Hant"] h1, [data-l="zh-Hant"] h2 { word-break: normal; }
         @media (max-width: 900px) {
             .privacy-document { width: calc(100% - 40px); }
         }
@@ -46,14 +57,23 @@
     </style>
 </head>
 <body>
-    <a class="skip-link" href="#policy">Skip to privacy policy</a>
+    <a class="skip-link" href="#policy"><span data-l="en" lang="en">Skip to privacy policy</span><span data-l="ko" lang="ko" hidden>개인정보 처리방침으로 이동</span><span data-l="ja" lang="ja" hidden>プライバシーポリシーへ移動</span><span data-l="zh-Hans" lang="zh-Hans" hidden>跳至隐私政策</span><span data-l="zh-Hant" lang="zh-Hant" hidden>跳至隱私權政策</span><span data-l="ru" lang="ru" hidden>Перейти к политике конфиденциальности</span></a>
     <header class="topbar">
         <a class="brand" href="/">SKAGOGAMES<span> / TORIZON TELECOM</span></a>
-        <a class="all-games-link" href="/TorizonTelecom/">Back to the game ↗</a>
+        <a class="all-games-link" href="/TorizonTelecom/"><span data-l="en" lang="en">Back to the game ↗</span><span data-l="ko" lang="ko" hidden>게임으로 돌아가기 ↗</span><span data-l="ja" lang="ja" hidden>ゲームのページへ ↗</span><span data-l="zh-Hans" lang="zh-Hans" hidden>返回游戏页面 ↗</span><span data-l="zh-Hant" lang="zh-Hant" hidden>返回遊戲頁面 ↗</span><span data-l="ru" lang="ru" hidden>Назад к игре ↗</span></a>
+        <div class="languages" role="group" aria-label="Language">
+            <button type="button" data-language="en" lang="en" aria-pressed="true">ENGLISH</button>
+            <button type="button" data-language="ko" lang="ko" aria-pressed="false">한국어</button>
+            <button type="button" data-language="ja" lang="ja" aria-pressed="false">日本語</button>
+            <button type="button" data-language="zh-Hans" lang="zh-Hans" aria-pressed="false">简体中文</button>
+            <button type="button" data-language="zh-Hant" lang="zh-Hant" aria-pressed="false">繁體中文</button>
+            <button type="button" data-language="ru" lang="ru" aria-pressed="false">РУССКИЙ</button>
+        </div>
     </header>
 
     <main class="privacy-main" id="policy">
         <article class="privacy-document">
+            <div data-l="en" lang="en">
             <header class="privacy-header">
                 <p class="eyebrow">TELECOM / LEGAL</p>
                 <h1>Torizon Telecom Privacy Policy</h1>
@@ -94,13 +114,14 @@
                     <ul>
                         <li><strong>Public rooms</strong> appear in the in-game room list, where other players can see the room title, host display name, game mode, map, region, and player count.</li>
                         <li><strong>Private rooms</strong> are not shown in the room list, but anyone who has the room code can find and join them.</li>
-                        <li><strong>Players in the same room</strong> receive your display name and gameplay data such as your chosen color, team, ready status, position and movement, actions, damage, scores, and votes.</li>
-                        <li>Multiplayer is hosted by one of the players. Connections are peer-to-peer where possible and are relayed through EOS servers otherwise. <strong>With a direct connection, your IP address may be visible to the other player</strong> you are connected to.</li>
+                        <li><strong>Players in the same room</strong> receive your display name and gameplay data such as your chosen color, team, ready status, position and movement, actions, damage, scores, votes, and connection latency (ping).</li>
+                        <li><strong>EOS identifiers:</strong> the room information provided by EOS includes the host's EOS Product User ID, and these IDs are used to connect players, so other players' game clients may receive your ID.</li>
+                        <li>Multiplayer is hosted by one of the players. Online multiplayer is set up to relay game traffic through EOS servers instead of connecting players directly, <strong>so that your IP address is not shown to other players</strong>.</li>
                     </ul>
                     <p>Please do not put personal information in your nickname or room title.</p>
 
                     <h3>2.3 Local network (LAN) multiplayer</h3>
-                    <p>LAN games connect players directly and do not use EOS. Your display name and gameplay data are sent to the other players. The LAN room code contains the host's IP address, port number, and a random room key, so share it only with people you want to play with.</p>
+                    <p>LAN games do not use EOS. The host and each joining player connect directly and can see each other's network address. Your display name and gameplay data are sent to the other players. The LAN room code contains the host's IP address, port number, and a random room key, so share it only with people you want to play with.</p>
 
                     <h3>2.4 Steam features</h3>
                     <p>When you play through Steam, the Game uses Steam for features such as:</p>
@@ -135,7 +156,7 @@
                     <h2>4. Third-party services and disclosure</h2>
                     <p>The following providers process information to make the Game's features work, under their own terms and privacy policies. Their software may also collect technical information as described in those policies.</p>
                     <ul>
-                        <li><strong>Epic Online Services (Epic Games, Inc. and its affiliates)</strong> for sign-in, lobbies, and peer-to-peer and relay networking: <a href="https://www.epicgames.com/site/en-US/privacy-policy" target="_blank" rel="noopener noreferrer">Epic Games Privacy Policy</a></li>
+                        <li><strong>Epic Online Services (Epic Games, Inc. and its affiliates)</strong> for sign-in, lobbies, and relayed networking: <a href="https://www.epicgames.com/site/en-US/privacy-policy" target="_blank" rel="noopener noreferrer">Epic Games Privacy Policy</a></li>
                         <li><strong>Steam (Valve Corporation)</strong> for platform features: <a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener noreferrer">Steam Privacy Policy</a></li>
                     </ul>
                     <p>Apart from these providers and the other players described above, we do not disclose your information to others unless the law requires it.</p>
@@ -152,6 +173,7 @@
                         <li>Online rooms are temporary. A room is closed when its host leaves, although it may take a short time to disappear if the game or connection ends unexpectedly.</li>
                         <li>Epic retains EOS identifiers and service data according to its own privacy policy and retention practices.</li>
                         <li>Files on your computer remain until you delete them. On Windows they are in <code>%APPDATA%\Godot\app_userdata\Torizon Telecom\</code>. Uninstalling the Game may not remove this folder, and deleting it also deletes your saved progress.</li>
+                        <li>On Windows, uninstalling the Game does not remove the EOS Device ID credential, and deleting the folder above may not remove it either. The Game currently has no option to delete it. To ask for deletion of EOS data, contact us.</li>
                         <li>Data held by Steam, including achievements and Workshop uploads, is managed through your Steam account and Valve's policies.</li>
                         <li>We keep emails only as long as needed to handle your request and meet legal obligations.</li>
                     </ul>
@@ -183,9 +205,730 @@
                     <p><strong>Developer:</strong> SkagoGames<br><strong>Email:</strong> <a href="mailto:jacksoworld@naver.com">jacksoworld@naver.com</a></p>
                 </section>
             </div>
+            </div>
+
+            <div data-l="ko" lang="ko" hidden>
+            <header class="privacy-header">
+                <p class="eyebrow">TELECOM / LEGAL</p>
+                <h1>Torizon Telecom 개인정보 처리방침</h1>
+                <p class="effective-date">시행일: 2026년 11월 27일</p>
+            </header>
+
+            <div class="privacy-content">
+                <section>
+                    <p><strong>Torizon Telecom</strong>(이하 "게임")은 <strong>SkagoGames</strong>(이하 "SkagoGames" 또는 "개발사")가 개발한 3D 텍스트 그래픽 1인칭 슈팅 게임입니다. 게임은 싱글플레이를 제공하며, 정식 버전에서는 온라인 및 로컬 네트워크 멀티플레이도 제공합니다.</p>
+                    <p>이 개인정보 처리방침은 게임을 플레이할 때 어떤 정보가 처리되는지, 왜 처리되는지, 누가 받는지, 그리고 이용자가 선택할 수 있는 사항을 설명합니다. 게임에 대한 자세한 내용은 <a href="/TorizonTelecom/">Torizon Telecom 페이지</a> 또는 <a href="https://store.steampowered.com/app/4599560/Torizon_Telecom/" target="_blank" rel="noopener noreferrer">Steam 상점 페이지</a>에서 확인할 수 있습니다.</p>
+                </section>
+
+                <section>
+                    <h2>1. 요약</h2>
+                    <ul>
+                        <li>SkagoGames는 게임에서 플레이어 데이터를 수집하는 자체 서버나 데이터베이스를 운영하지 않습니다.</li>
+                        <li>온라인 멀티플레이는 Epic Online Services(EOS)를 사용합니다. Epic Games 계정은 필요하지 않습니다.</li>
+                        <li>게임에는 광고가 없으며, 제3자의 광고·마케팅 분석 도구도 없습니다.</li>
+                        <li>게임에는 음성 채팅이나 텍스트 채팅이 없으며, 마이크를 녹음하지 않습니다.</li>
+                        <li>개발사는 이용자의 개인정보를 판매하지 않으며, 맞춤형 광고를 위해 공유하지 않습니다.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>2. 처리하는 정보</h2>
+
+                    <h3>2.1 온라인 멀티플레이 (Epic Online Services)</h3>
+                    <p>게임은 방 목록 열기, 온라인 방 만들기 또는 참가하기 등 온라인 멀티플레이 기능을 사용할 때만 EOS에 접속합니다. 싱글플레이, 로컬 네트워크(LAN) 멀티플레이, 데모 버전은 EOS에 로그인하지 않습니다. 온라인 기능을 사용할 때는 다음 정보가 처리됩니다.</p>
+                    <ul>
+                        <li><strong>식별자:</strong> EOS SDK를 통해 이용자의 컴퓨터에 생성되는 익명 Device ID 자격 증명과 Epic이 부여하는 EOS 제품 사용자 ID(Product User ID). 이 식별자는 다음 플레이에도 동일하게 유지됩니다.</li>
+                        <li><strong>표시 이름:</strong> Steam 프로필 이름. Steam을 사용하지 않는 경우에는 게임 내 닉네임(예: "Player1234"처럼 자동 생성되며 변경 가능).</li>
+                        <li><strong>기기 정보:</strong> 운영체제 이름과 기기 모델명.</li>
+                        <li><strong>네트워크 정보:</strong> EOS에 접속하고 플레이어를 서로 연결하는 데 필요한 IP 주소 및 기타 연결 데이터.</li>
+                        <li><strong>방(로비) 정보:</strong> 방 제목, 방 코드, 게임 모드, 맵 이름, 방장 표시 이름, 지역, 공개·비공개 설정, 방 상태, 인원 수, 네트워크 프로토콜 버전. 기본 지역은 시스템의 지역 설정과 표준 시간대를 바탕으로 이용자의 컴퓨터에서 추정하며, 방장이 바꿀 수 있습니다.</li>
+                    </ul>
+
+                    <h3>2.2 다른 플레이어가 볼 수 있는 정보</h3>
+                    <ul>
+                        <li><strong>공개 방</strong>은 게임 내 방 목록에 표시되며, 다른 플레이어는 방 제목, 방장 표시 이름, 게임 모드, 맵, 지역, 인원 수를 볼 수 있습니다.</li>
+                        <li><strong>비공개 방</strong>은 방 목록에 표시되지 않지만, 방 코드를 아는 사람은 누구나 찾아서 참가할 수 있습니다.</li>
+                        <li><strong>같은 방의 플레이어</strong>는 이용자의 표시 이름과 선택한 색상, 팀, 준비 상태, 위치와 움직임, 행동, 피해량, 점수, 투표, 연결 지연 시간(핑) 등의 게임 데이터를 받습니다.</li>
+                        <li><strong>EOS 식별자:</strong> EOS가 제공하는 방 정보에는 방장의 EOS 제품 사용자 ID가 포함되며, 이 ID는 플레이어를 연결하는 데 사용되므로 다른 플레이어의 게임 클라이언트가 이용자의 ID를 받을 수 있습니다.</li>
+                        <li>멀티플레이는 플레이어 중 한 명이 방장(호스트)이 됩니다. 온라인 멀티플레이는 플레이어를 직접 연결하지 않고 EOS 서버를 거쳐 게임 통신을 중계하도록 설정되어 있어, <strong>이용자의 IP 주소가 다른 플레이어에게 표시되지 않도록 합니다</strong>.</li>
+                    </ul>
+                    <p>닉네임이나 방 제목에 개인정보를 입력하지 마세요.</p>
+
+                    <h3>2.3 로컬 네트워크(LAN) 멀티플레이</h3>
+                    <p>LAN 게임은 EOS를 사용하지 않습니다. 방장과 각 참가자는 직접 연결되며 서로의 네트워크 주소를 볼 수 있습니다. 이용자의 표시 이름과 게임 데이터는 다른 플레이어에게 전송됩니다. LAN 방 코드에는 방장의 IP 주소, 포트 번호, 무작위 방 키가 담겨 있으므로 함께 플레이할 사람에게만 알려 주세요.</p>
+
+                    <h3>2.4 Steam 기능</h3>
+                    <p>Steam을 통해 플레이하면 게임은 다음과 같은 기능에 Steam을 사용합니다.</p>
+                    <ul>
+                        <li>Steam ID와 프로필 이름 읽기</li>
+                        <li>도전 과제와 게임 통계(Steam에 저장됨)</li>
+                        <li>친구 초대(초대에는 방 코드가 포함됨)</li>
+                        <li>Steam Input을 통한 컨트롤러 감지</li>
+                        <li>Steam 창작마당. 커스텀 맵을 업로드하면 맵에 포함한 파일(오디오 파일 포함), 제목, 설명, 미리보기 이미지, 공개 설정이 Steam으로 전송됩니다. 창작마당 항목을 둘러보거나 내려받을 때는 Steam에서 데이터와 썸네일 이미지를 가져옵니다.</li>
+                    </ul>
+
+                    <h3>2.5 이용자의 컴퓨터에 저장되는 정보</h3>
+                    <p>게임은 설정, 저장 데이터, 플레이 통계, 커스텀 맵, 멀티플레이 프로필(닉네임, 색상, 최근 협동 플레이 결과. 결과에는 함께 플레이한 플레이어의 표시 이름과 처치 수가 포함됨), 진단 로그 파일(Steam 프로필 이름이 포함될 수 있음)을 저장합니다. 이 파일들은 이용자의 컴퓨터에 저장되며, 게임은 이를 SkagoGames로 전송하지 않습니다.</p>
+
+                    <h3>2.6 문의할 때</h3>
+                    <p>이메일을 보내면 개발사는 이용자의 이메일 주소와 이용자가 메시지나 첨부 파일에 담은 내용을 받습니다.</p>
+                </section>
+
+                <section>
+                    <h2>3. 정보의 이용 목적과 근거</h2>
+                    <ul>
+                        <li>계정 가입 없이 온라인 서비스에 로그인할 수 있게 합니다.</li>
+                        <li>멀티플레이 방의 목록 조회, 생성, 참가를 지원합니다.</li>
+                        <li>플레이어를 연결하고 게임 진행을 동기화합니다.</li>
+                        <li>이용자가 사용하는 Steam 기능을 제공합니다.</li>
+                        <li>질문, 버그 제보, 개인정보 관련 요청에 답변합니다.</li>
+                    </ul>
+                    <p>EU 또는 영국의 일반 개인정보 보호법(GDPR)과 같은 법률이 적용되는 경우, 개발사는 게임과 이용자가 요청한 기능을 제공할 필요(계약의 이행), 게임의 운영·보호 및 문의 응대에 관한 정당한 이익, 법적 의무의 준수를 근거로 정보를 처리합니다.</p>
+                </section>
+
+                <section>
+                    <h2>4. 제3자 서비스와 정보 제공</h2>
+                    <p>아래 사업자는 각자의 약관과 개인정보 처리방침에 따라 게임 기능이 작동하도록 정보를 처리합니다. 해당 사업자의 소프트웨어는 그 방침에 설명된 기술 정보를 추가로 수집할 수 있습니다.</p>
+                    <ul>
+                        <li><strong>Epic Online Services(Epic Games, Inc. 및 계열사)</strong>: 로그인, 로비, 중계 네트워킹. <a href="https://www.epicgames.com/site/en-US/privacy-policy" target="_blank" rel="noopener noreferrer">Epic Games 개인정보 처리방침</a></li>
+                        <li><strong>Steam(Valve Corporation)</strong>: 플랫폼 기능. <a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener noreferrer">Steam 개인정보 처리방침</a></li>
+                    </ul>
+                    <p>위 사업자와 앞에서 설명한 다른 플레이어를 제외하고, 개발사는 법률에서 요구하는 경우가 아니면 이용자의 정보를 다른 곳에 제공하지 않습니다.</p>
+                </section>
+
+                <section>
+                    <h2>5. 국외 이전</h2>
+                    <p>Epic, Valve 및 다른 플레이어는 이용자의 국가가 아닌 다른 국가에 있을 수 있으므로, 이용자의 정보는 개인정보 보호 법률이 다를 수 있는 국외에서 처리될 수 있습니다. 이들 사업자가 적용하는 보호 조치는 각 사업자의 개인정보 처리방침을 확인해 주세요.</p>
+                </section>
+
+                <section>
+                    <h2>6. 보관과 삭제</h2>
+                    <ul>
+                        <li>온라인 방은 임시로 만들어집니다. 방장이 나가면 방이 닫히며, 게임이나 연결이 예기치 않게 종료된 경우에는 사라지기까지 잠시 시간이 걸릴 수 있습니다.</li>
+                        <li>Epic은 자체 개인정보 처리방침과 보관 관행에 따라 EOS 식별자와 서비스 데이터를 보관합니다.</li>
+                        <li>컴퓨터에 저장된 파일은 이용자가 삭제할 때까지 남습니다. Windows에서는 <code>%APPDATA%\Godot\app_userdata\Torizon Telecom\</code>에 있습니다. 게임을 제거해도 이 폴더가 지워지지 않을 수 있으며, 폴더를 삭제하면 저장한 진행 상황도 삭제됩니다.</li>
+                        <li>Windows에서는 게임을 제거해도 EOS Device ID 자격 증명이 삭제되지 않으며, 위 폴더를 삭제해도 지워지지 않을 수 있습니다. 게임에는 현재 이를 삭제하는 기능이 없습니다. EOS 데이터의 삭제를 요청하려면 개발사에 문의해 주세요.</li>
+                        <li>도전 과제와 창작마당 업로드 등 Steam이 보유한 데이터는 Steam 계정과 Valve의 정책에 따라 관리됩니다.</li>
+                        <li>이메일은 요청을 처리하고 법적 의무를 이행하는 데 필요한 기간 동안만 보관합니다.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>7. 이용자의 권리와 선택</h2>
+                    <p>거주 지역에 따라 이용자는 본인의 개인정보에 대한 열람, 정정, 삭제 또는 사본 제공을 요청하고, 처리를 제한하거나 처리에 반대하며, 거주지의 개인정보 보호 기관에 민원을 제기할 권리가 있을 수 있습니다.</p>
+                    <p>요청하려면 아래 주소로 문의해 주세요. 요청 확인을 위해 추가 정보가 필요할 수 있습니다. Epic이나 Valve가 보유한 데이터에 대해서는 해당 회사에 직접 문의할 수도 있습니다. 온라인 멀티플레이를 사용하지 않으면 EOS를 통한 처리를 피할 수 있습니다.</p>
+                </section>
+
+                <section>
+                    <h2>8. 아동의 개인정보</h2>
+                    <p>이 게임은 만 13세 미만(거주 지역의 디지털 동의 최소 연령이 더 높은 경우에는 그 연령 미만)의 아동을 대상으로 하지 않으며, 개발사는 알면서 아동의 개인정보를 수집하지 않습니다. 아동이 게임을 통해 개인정보를 제공했다고 생각되면 개발사에 알려 주세요.</p>
+                </section>
+
+                <section>
+                    <h2>9. 보안</h2>
+                    <p>게임은 기능에 필요한 범위로 처리하는 정보를 제한합니다. 다만 어떤 데이터 전송 방식이나 저장 방식도 완전히 안전하지는 않으므로, 절대적인 보안을 보장할 수는 없습니다.</p>
+                </section>
+
+                <section>
+                    <h2>10. 방침의 변경</h2>
+                    <p>게임이 변경됨에 따라 이 개인정보 처리방침을 개정할 수 있습니다. 개정된 방침은 새 시행일과 함께 이 페이지에 게시합니다.</p>
+                </section>
+
+                <section>
+                    <h2>11. 문의처</h2>
+                    <p><strong>개발사:</strong> SkagoGames<br><strong>이메일:</strong> <a href="mailto:jacksoworld@naver.com">jacksoworld@naver.com</a></p>
+                </section>
+            </div>
+            </div>
+
+            <div data-l="ja" lang="ja" hidden>
+            <header class="privacy-header">
+                <p class="eyebrow">TELECOM / LEGAL</p>
+                <h1>Torizon Telecom <span>プライバシーポリシー</span></h1>
+                <p class="effective-date">施行日：2026年11月27日</p>
+            </header>
+
+            <div class="privacy-content">
+                <section>
+                    <p><strong>Torizon Telecom</strong>（以下「本ゲーム」）は、<strong>SkagoGames</strong>（以下「SkagoGames」または「当方」）が開発した、3Dテキストグラフィックの一人称視点シューティングゲームです。本ゲームはシングルプレイに対応し、製品版ではオンラインおよびローカルネットワークのマルチプレイにも対応します。</p>
+                    <p>本プライバシーポリシーでは、本ゲームのプレイ時にどのような情報が処理されるか、その目的、受け取る相手、および利用者が選択できる事項を説明します。本ゲームの詳細は、<a href="/TorizonTelecom/">Torizon Telecom のページ</a>または<a href="https://store.steampowered.com/app/4599560/Torizon_Telecom/" target="_blank" rel="noopener noreferrer">Steam ストアページ</a>をご覧ください。</p>
+                </section>
+
+                <section>
+                    <h2>1. 概要</h2>
+                    <ul>
+                        <li>SkagoGames は、本ゲームからプレイヤーのデータを収集する独自のサーバーやデータベースを運営していません。</li>
+                        <li>オンラインマルチプレイには Epic Online Services（EOS）を使用します。Epic Games アカウントは必要ありません。</li>
+                        <li>本ゲームには広告がなく、第三者の広告・マーケティング分析ツールもありません。</li>
+                        <li>本ゲームにはボイスチャットもテキストチャットもなく、マイクの録音も行いません。</li>
+                        <li>当方は利用者の個人情報を販売せず、ターゲティング広告のために共有することもありません。</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>2. 処理される情報</h2>
+
+                    <h3>2.1 オンラインマルチプレイ（Epic Online Services）</h3>
+                    <p>本ゲームが EOS に接続するのは、ルーム一覧を開く、オンラインルームを作成する、参加するといったオンラインマルチプレイ機能を使うときだけです。シングルプレイ、ローカルネットワーク（LAN）マルチプレイ、体験版では EOS にサインインしません。オンライン機能の利用時には、次の情報が処理されます。</p>
+                    <ul>
+                        <li><strong>識別子：</strong>EOS SDK を通じて利用者のコンピューターに作成される匿名の Device ID 認証情報と、Epic が割り当てる EOS プロダクトユーザーID（Product User ID）。これらは次回以降のプレイでも同じものが使われます。</li>
+                        <li><strong>表示名：</strong>Steam のプロフィール名。Steam を使用していない場合はゲーム内のニックネーム（例：「Player1234」のように自動生成され、変更できます）。</li>
+                        <li><strong>端末情報：</strong>オペレーティングシステム名と端末のモデル名。</li>
+                        <li><strong>ネットワーク情報：</strong>EOS への接続とプレイヤー同士の接続に必要な IP アドレスおよびその他の接続データ。</li>
+                        <li><strong>ルーム（ロビー）情報：</strong>ルーム名、ルームコード、ゲームモード、マップ名、ホストの表示名、地域、公開・非公開の設定、ルームの状態、参加人数、ネットワークプロトコルのバージョン。初期の地域はシステムのロケールとタイムゾーンから利用者のコンピューター上で推定され、ホストが変更できます。</li>
+                    </ul>
+
+                    <h3>2.2 他のプレイヤーに表示される情報</h3>
+                    <ul>
+                        <li><strong>公開ルーム</strong>はゲーム内のルーム一覧に表示され、他のプレイヤーはルーム名、ホストの表示名、ゲームモード、マップ、地域、参加人数を確認できます。</li>
+                        <li><strong>非公開ルーム</strong>はルーム一覧に表示されませんが、ルームコードを知っていれば誰でも検索して参加できます。</li>
+                        <li><strong>同じルームのプレイヤー</strong>は、利用者の表示名と、選択した色、チーム、準備状態、位置と動き、操作、ダメージ、スコア、投票、通信の遅延（Ping）などのゲームデータを受け取ります。</li>
+                        <li><strong>EOS の識別子：</strong>EOS が提供するルーム情報にはホストの EOS プロダクトユーザーIDが含まれます。この ID はプレイヤーの接続に使われるため、他のプレイヤーのゲームクライアントが利用者の ID を受け取ることがあります。</li>
+                        <li>マルチプレイはプレイヤーの一人がホストになります。オンラインマルチプレイは、プレイヤー同士を直接接続せず、EOS のサーバーを経由して通信を中継するように設定されており、<strong>利用者の IP アドレスが他のプレイヤーに表示されないようにしています</strong>。</li>
+                    </ul>
+                    <p>ニックネームやルーム名に個人情報を入力しないでください。</p>
+
+                    <h3>2.3 ローカルネットワーク（LAN）マルチプレイ</h3>
+                    <p>LAN ゲームでは EOS を使用しません。ホストと各参加者は直接接続し、互いのネットワークアドレスを確認できる状態になります。利用者の表示名とゲームデータは他のプレイヤーに送信されます。LAN のルームコードにはホストの IP アドレス、ポート番号、ランダムなルームキーが含まれるため、一緒に遊ぶ相手にのみ共有してください。</p>
+
+                    <h3>2.4 Steam の機能</h3>
+                    <p>Steam を通じてプレイする場合、本ゲームは次のような機能に Steam を使用します。</p>
+                    <ul>
+                        <li>Steam ID とプロフィール名の読み取り</li>
+                        <li>実績とゲーム内統計（Steam に保存されます）</li>
+                        <li>フレンド招待（招待にはルームコードが含まれます）</li>
+                        <li>Steam 入力によるコントローラーの検出</li>
+                        <li>Steam ワークショップ。カスタムマップをアップロードすると、マップに含めたファイル（音声ファイルを含む）、タイトル、説明、プレビュー画像、公開設定が Steam に送信されます。ワークショップの閲覧やダウンロードでは、Steam からデータとサムネイル画像を取得します。</li>
+                    </ul>
+
+                    <h3>2.5 利用者のコンピューターに保存される情報</h3>
+                    <p>本ゲームは、設定、セーブデータ、プレイ統計、カスタムマップ、マルチプレイのプロフィール（ニックネーム、色、直近の協力プレイの結果。結果には一緒に遊んだプレイヤーの表示名とキル数が含まれます）、診断用ログファイル（Steam のプロフィール名が含まれる場合があります）を保存します。これらのファイルは利用者のコンピューターに保存され、本ゲームが SkagoGames に送信することはありません。</p>
+
+                    <h3>2.6 お問い合わせ時の情報</h3>
+                    <p>メールをお送りいただくと、当方はメールアドレスと、本文や添付ファイルに含まれる内容を受け取ります。</p>
+                </section>
+
+                <section>
+                    <h2>3. 利用目的と法的根拠</h2>
+                    <ul>
+                        <li>アカウント登録なしでオンラインサービスにサインインできるようにするため。</li>
+                        <li>マルチプレイのルームの一覧表示、作成、参加を行うため。</li>
+                        <li>プレイヤーを接続し、ゲームの進行を同期するため。</li>
+                        <li>利用者が使う Steam の機能を提供するため。</li>
+                        <li>ご質問、不具合の報告、個人情報に関するご請求に対応するため。</li>
+                    </ul>
+                    <p>EU または英国の一般データ保護規則（GDPR）などの法令が適用される場合、当方は、本ゲームと利用者が求める機能を提供する必要性（契約の履行）、本ゲームの運営・保護およびお問い合わせへの対応に関する正当な利益、ならびに法的義務の遵守を根拠として情報を処理します。</p>
+                </section>
+
+                <section>
+                    <h2>4. 第三者のサービスと情報の開示</h2>
+                    <p>以下の事業者は、それぞれの利用規約とプライバシーポリシーに基づき、本ゲームの機能を動作させるために情報を処理します。各事業者のソフトウェアは、そのポリシーに記載された技術情報を収集することがあります。</p>
+                    <ul>
+                        <li><strong>Epic Online Services（Epic Games, Inc. およびその関連会社）</strong>：サインイン、ロビー、中継ネットワーク。<a href="https://www.epicgames.com/site/en-US/privacy-policy" target="_blank" rel="noopener noreferrer">Epic Games プライバシーポリシー</a></li>
+                        <li><strong>Steam（Valve Corporation）</strong>：プラットフォーム機能。<a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener noreferrer">Steam プライバシーポリシー</a></li>
+                    </ul>
+                    <p>これらの事業者と上記の他のプレイヤーを除き、法令で求められる場合でない限り、当方が利用者の情報を第三者に開示することはありません。</p>
+                </section>
+
+                <section>
+                    <h2>5. 国外への移転</h2>
+                    <p>Epic、Valve、他のプレイヤーは利用者の国とは異なる国に所在することがあるため、利用者の情報は、データ保護法制が異なる可能性のある国外で処理されることがあります。各事業者が講じる保護措置については、それぞれのプライバシーポリシーをご確認ください。</p>
+                </section>
+
+                <section>
+                    <h2>6. 保存期間と削除</h2>
+                    <ul>
+                        <li>オンラインルームは一時的なものです。ホストが退出するとルームは閉じられます。ゲームや接続が予期せず終了した場合は、消えるまで少し時間がかかることがあります。</li>
+                        <li>Epic は、自社のプライバシーポリシーと保存の運用に従って、EOS の識別子とサービスデータを保存します。</li>
+                        <li>コンピューター上のファイルは、利用者が削除するまで残ります。Windows では <code>%APPDATA%\Godot\app_userdata\Torizon Telecom\</code> にあります。本ゲームをアンインストールしてもこのフォルダーは削除されない場合があります。また、フォルダーを削除するとセーブした進行状況も削除されます。</li>
+                        <li>Windows では、本ゲームをアンインストールしても EOS の Device ID 認証情報は削除されません。上記のフォルダーを削除しても消えない場合があります。現在、本ゲームにはこれを削除する機能がありません。EOS のデータの削除を希望する場合は、当方にご連絡ください。</li>
+                        <li>実績やワークショップへの投稿など、Steam が保有するデータは、Steam アカウントと Valve のポリシーに従って管理されます。</li>
+                        <li>メールは、ご依頼への対応と法的義務の遵守に必要な期間に限り保存します。</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>7. 利用者の権利と選択</h2>
+                    <p>お住まいの地域によっては、ご自身の個人情報の開示、訂正、削除、写しの提供を請求する権利、処理の制限を求めたり処理に異議を述べたりする権利、現地のデータ保護機関に苦情を申し立てる権利がある場合があります。</p>
+                    <p>請求する場合は、下記の連絡先にご連絡ください。ご本人確認などのために情報をお願いすることがあります。Epic や Valve が保有するデータについては、各社に直接問い合わせることもできます。オンラインマルチプレイを利用しなければ、EOS を通じた処理を避けられます。</p>
+                </section>
+
+                <section>
+                    <h2>8. お子様のプライバシー</h2>
+                    <p>本ゲームは、13歳未満（お住まいの地域のデジタル同意年齢がそれより高い場合はその年齢未満）のお子様を対象としておらず、当方がお子様の個人情報を意図的に収集することはありません。お子様が本ゲームを通じて個人情報を提供したと思われる場合は、当方にご連絡ください。</p>
+                </section>
+
+                <section>
+                    <h2>9. セキュリティ</h2>
+                    <p>当方は、本ゲームで処理する情報を機能に必要な範囲に限定しています。ただし、データの送信や保存の方法に完全に安全なものはないため、絶対的な安全性は保証できません。</p>
+                </section>
+
+                <section>
+                    <h2>10. 本ポリシーの変更</h2>
+                    <p>本ゲームの変更に伴い、本プライバシーポリシーを改定することがあります。改定版は、新しい施行日とともに本ページに掲載します。</p>
+                </section>
+
+                <section>
+                    <h2>11. お問い合わせ</h2>
+                    <p><strong>開発者：</strong>SkagoGames<br><strong>メール：</strong><a href="mailto:jacksoworld@naver.com">jacksoworld@naver.com</a></p>
+                </section>
+            </div>
+            </div>
+
+            <div data-l="zh-Hans" lang="zh-Hans" hidden>
+            <header class="privacy-header">
+                <p class="eyebrow">TELECOM / LEGAL</p>
+                <h1>Torizon Telecom <span>隐私政策</span></h1>
+                <p class="effective-date">生效日期：2026年11月27日</p>
+            </header>
+
+            <div class="privacy-content">
+                <section>
+                    <p><strong>Torizon Telecom</strong>（以下简称“本游戏”）是由 <strong>SkagoGames</strong>（以下简称“SkagoGames”或“我们”）开发的 3D 文字画面第一人称射击游戏。本游戏提供单人游戏，正式版还提供在线及局域网多人游戏。</p>
+                    <p>本隐私政策说明您在游玩本游戏时哪些信息会被处理、处理目的、接收方以及您可以作出的选择。有关本游戏的更多信息，请访问 <a href="/TorizonTelecom/">Torizon Telecom 页面</a>或其 <a href="https://store.steampowered.com/app/4599560/Torizon_Telecom/" target="_blank" rel="noopener noreferrer">Steam 商店页面</a>。</p>
+                </section>
+
+                <section>
+                    <h2>1. 摘要</h2>
+                    <ul>
+                        <li>SkagoGames 不运营用于从本游戏收集玩家数据的自有服务器或数据库。</li>
+                        <li>在线多人游戏使用 Epic Online Services（EOS）。您不需要 Epic Games 账户。</li>
+                        <li>本游戏没有广告，也没有第三方广告或营销分析工具。</li>
+                        <li>本游戏没有语音聊天或文字聊天，也不会录制您的麦克风。</li>
+                        <li>我们不出售您的个人信息，也不为定向广告而共享您的个人信息。</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>2. 处理的信息</h2>
+
+                    <h3>2.1 在线多人游戏（Epic Online Services）</h3>
+                    <p>只有当您使用在线多人游戏功能（例如打开房间列表、创建或加入在线房间）时，本游戏才会连接到 EOS。单人游戏、局域网（LAN）多人游戏和试玩版不会登录 EOS。当您使用在线功能时，以下信息会被处理：</p>
+                    <ul>
+                        <li><strong>标识符：</strong>通过 EOS SDK 在您的电脑上创建的匿名 Device ID 凭据，以及由 Epic 分配的 EOS 产品用户 ID（Product User ID）。这些标识符在多次游玩之间保持不变。</li>
+                        <li><strong>显示名称：</strong>您的 Steam 个人资料名称；如未使用 Steam，则为游戏内昵称（自动生成，例如“Player1234”，您可以更改）。</li>
+                        <li><strong>设备信息：</strong>您的操作系统名称和设备型号名称。</li>
+                        <li><strong>网络信息：</strong>连接 EOS 以及将玩家相互连接所需的 IP 地址和其他连接数据。</li>
+                        <li><strong>房间（大厅）信息：</strong>房间标题、房间代码、游戏模式、地图名称、房主显示名称、地区、公开或私密设置、房间状态、玩家人数和网络协议版本。默认地区是根据您的系统区域设置和时区在您的电脑上推测的，房主可以更改。</li>
+                    </ul>
+
+                    <h3>2.2 其他玩家可以看到的信息</h3>
+                    <ul>
+                        <li><strong>公开房间</strong>会显示在游戏内的房间列表中，其他玩家可以看到房间标题、房主显示名称、游戏模式、地图、地区和玩家人数。</li>
+                        <li><strong>私密房间</strong>不会显示在房间列表中，但任何知道房间代码的人都可以找到并加入。</li>
+                        <li><strong>同一房间内的玩家</strong>会收到您的显示名称以及游戏数据，例如您选择的颜色、队伍、准备状态、位置与移动、操作、伤害、得分、投票和连接延迟（Ping）。</li>
+                        <li><strong>EOS 标识符：</strong>EOS 提供的房间信息包含房主的 EOS 产品用户 ID，这些 ID 用于连接玩家，因此其他玩家的游戏客户端可能会收到您的 ID。</li>
+                        <li>多人游戏由其中一名玩家担任房主。在线多人游戏被设置为通过 EOS 服务器中继游戏数据，而不是让玩家直接相连，<strong>以避免向其他玩家显示您的 IP 地址</strong>。</li>
+                    </ul>
+                    <p>请勿在昵称或房间标题中填写个人信息。</p>
+
+                    <h3>2.3 局域网（LAN）多人游戏</h3>
+                    <p>局域网游戏不使用 EOS。房主与每位加入的玩家直接连接，双方可以看到彼此的网络地址。您的显示名称和游戏数据会发送给其他玩家。局域网房间代码包含房主的 IP 地址、端口号和随机房间密钥，请只分享给您想一起游玩的人。</p>
+
+                    <h3>2.4 Steam 功能</h3>
+                    <p>当您通过 Steam 游玩时，本游戏会将 Steam 用于以下功能：</p>
+                    <ul>
+                        <li>读取您的 Steam ID 和个人资料名称；</li>
+                        <li>成就和游戏统计数据（由 Steam 存储）；</li>
+                        <li>好友邀请（邀请中包含房间代码）；</li>
+                        <li>通过 Steam 输入检测手柄；</li>
+                        <li>Steam 创意工坊。如果您上传自定义地图，地图中包含的文件（包括任何音频文件）、标题、描述、预览图片和可见性设置会发送给 Steam。浏览和下载创意工坊物品时，会从 Steam 获取数据和缩略图。</li>
+                    </ul>
+
+                    <h3>2.5 存储在您电脑上的信息</h3>
+                    <p>本游戏会保存设置、存档数据、游玩统计、自定义地图、多人游戏资料（昵称、颜色和近期合作模式结果，其中包括与您一起游玩的玩家的显示名称和击杀数）以及诊断日志文件（可能包含您的 Steam 个人资料名称）。这些文件存储在您的电脑上，本游戏不会将其发送给 SkagoGames。</p>
+
+                    <h3>2.6 当您联系我们时</h3>
+                    <p>如果您给我们发送电子邮件，我们会收到您的电子邮件地址以及您在正文或附件中包含的内容。</p>
+                </section>
+
+                <section>
+                    <h2>3. 信息的使用方式和依据</h2>
+                    <ul>
+                        <li>让您无需注册账户即可登录在线服务。</li>
+                        <li>列出、创建和加入多人游戏房间。</li>
+                        <li>连接玩家并保持游戏进程同步。</li>
+                        <li>提供您使用的 Steam 功能。</li>
+                        <li>回复您的问题、错误报告和隐私请求。</li>
+                    </ul>
+                    <p>在适用欧盟或英国《通用数据保护条例》（GDPR）等法律的情况下，我们的处理依据是：提供本游戏及您所请求功能的需要（履行合同）、我们在运营和保护本游戏及答复咨询方面的正当利益，以及遵守法律义务。</p>
+                </section>
+
+                <section>
+                    <h2>4. 第三方服务与信息披露</h2>
+                    <p>下列服务提供商根据其自身的条款和隐私政策处理信息，以使本游戏的功能正常运行。其软件还可能按照这些政策所述收集技术信息。</p>
+                    <ul>
+                        <li><strong>Epic Online Services（Epic Games, Inc. 及其关联公司）</strong>：用于登录、大厅和中继网络连接。<a href="https://www.epicgames.com/site/en-US/privacy-policy" target="_blank" rel="noopener noreferrer">Epic Games 隐私政策</a></li>
+                        <li><strong>Steam（Valve Corporation）</strong>：用于平台功能。<a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener noreferrer">Steam 隐私政策</a></li>
+                    </ul>
+                    <p>除这些服务提供商和上述其他玩家外，除非法律要求，我们不会向他人披露您的信息。</p>
+                </section>
+
+                <section>
+                    <h2>5. 跨境传输</h2>
+                    <p>Epic、Valve 和其他玩家可能位于您所在国家或地区以外，因此您的信息可能在境外处理，而当地的数据保护法律可能有所不同。有关这些提供商采取的保护措施，请参阅其隐私政策。</p>
+                </section>
+
+                <section>
+                    <h2>6. 保存与删除</h2>
+                    <ul>
+                        <li>在线房间是临时的。房主离开时房间即关闭；如果游戏或连接意外中断，房间可能需要稍等片刻才会消失。</li>
+                        <li>Epic 根据其自身的隐私政策和保存做法保留 EOS 标识符和服务数据。</li>
+                        <li>您电脑上的文件会一直保留，直到您删除。在 Windows 上，它们位于 <code>%APPDATA%\Godot\app_userdata\Torizon Telecom\</code>。卸载本游戏可能不会删除此文件夹，删除该文件夹也会删除您保存的游戏进度。</li>
+                        <li>在 Windows 上，卸载本游戏不会删除 EOS Device ID 凭据，删除上述文件夹也可能无法将其删除。本游戏目前没有删除该凭据的选项。如需请求删除 EOS 数据，请联系我们。</li>
+                        <li>Steam 持有的数据（包括成就和创意工坊上传内容）通过您的 Steam 账户并按照 Valve 的政策进行管理。</li>
+                        <li>我们仅在处理您的请求和履行法律义务所需的期限内保存电子邮件。</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>7. 您的权利和选择</h2>
+                    <p>根据您的居住地，您可能有权要求访问、更正、删除您的个人信息或获取其副本，限制或反对对其进行处理，并向当地数据保护机构投诉。</p>
+                    <p>如需提出请求，请通过下方地址联系我们。我们可能需要一些信息来核实您的请求。对于 Epic 或 Valve 持有的数据，您也可以直接联系他们。不使用在线多人游戏即可避免通过 EOS 进行的处理。</p>
+                </section>
+
+                <section>
+                    <h2>8. 儿童隐私</h2>
+                    <p>本游戏并非面向 13 岁以下儿童（如您所在地区的数字同意最低年龄更高，则以该年龄为准），我们不会在知情的情况下收集他们的个人信息。如果您认为某位儿童通过本游戏提供了个人信息，请联系我们。</p>
+                </section>
+
+                <section>
+                    <h2>9. 安全</h2>
+                    <p>我们将本游戏处理的信息限制在其功能所需的范围内。任何数据传输或存储方式都无法做到完全安全，因此我们无法保证绝对安全。</p>
+                </section>
+
+                <section>
+                    <h2>10. 本政策的变更</h2>
+                    <p>随着本游戏的变化，我们可能更新本隐私政策。更新后的版本将发布在本页面，并注明新的生效日期。</p>
+                </section>
+
+                <section>
+                    <h2>11. 联系我们</h2>
+                    <p><strong>开发者：</strong>SkagoGames<br><strong>电子邮件：</strong><a href="mailto:jacksoworld@naver.com">jacksoworld@naver.com</a></p>
+                </section>
+            </div>
+            </div>
+
+            <div data-l="zh-Hant" lang="zh-Hant" hidden>
+            <header class="privacy-header">
+                <p class="eyebrow">TELECOM / LEGAL</p>
+                <h1>Torizon Telecom <span>隱私權政策</span></h1>
+                <p class="effective-date">生效日期：2026年11月27日</p>
+            </header>
+
+            <div class="privacy-content">
+                <section>
+                    <p><strong>Torizon Telecom</strong>（以下簡稱「本遊戲」）是由 <strong>SkagoGames</strong>（以下簡稱「SkagoGames」或「我們」）開發的 3D 文字畫面第一人稱射擊遊戲。本遊戲提供單人遊戲，正式版另提供線上及區域網路多人遊戲。</p>
+                    <p>本隱私權政策說明您遊玩本遊戲時哪些資訊會被處理、處理目的、接收者，以及您可以做出的選擇。如需進一步了解本遊戲，請造訪 <a href="/TorizonTelecom/">Torizon Telecom 頁面</a>或其 <a href="https://store.steampowered.com/app/4599560/Torizon_Telecom/" target="_blank" rel="noopener noreferrer">Steam 商店頁面</a>。</p>
+                </section>
+
+                <section>
+                    <h2>1. 摘要</h2>
+                    <ul>
+                        <li>SkagoGames 並未營運任何用於從本遊戲蒐集玩家資料的自有伺服器或資料庫。</li>
+                        <li>線上多人遊戲使用 Epic Online Services（EOS）。您不需要 Epic Games 帳號。</li>
+                        <li>本遊戲沒有廣告，也沒有第三方的廣告或行銷分析工具。</li>
+                        <li>本遊戲沒有語音聊天或文字聊天，也不會錄製您的麥克風。</li>
+                        <li>我們不會販售您的個人資料，也不會為了定向廣告而分享您的個人資料。</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>2. 處理的資訊</h2>
+
+                    <h3>2.1 線上多人遊戲（Epic Online Services）</h3>
+                    <p>只有當您使用線上多人遊戲功能（例如開啟房間列表、建立或加入線上房間）時，本遊戲才會連線至 EOS。單人遊戲、區域網路（LAN）多人遊戲及試玩版不會登入 EOS。當您使用線上功能時，下列資訊會被處理：</p>
+                    <ul>
+                        <li><strong>識別碼：</strong>透過 EOS SDK 在您的電腦上建立的匿名 Device ID 憑證，以及由 Epic 指派的 EOS 產品使用者 ID（Product User ID）。這些識別碼在多次遊玩之間維持不變。</li>
+                        <li><strong>顯示名稱：</strong>您的 Steam 個人檔案名稱；若未使用 Steam，則為遊戲內暱稱（自動產生，例如「Player1234」，您可以變更）。</li>
+                        <li><strong>裝置資訊：</strong>您的作業系統名稱與裝置型號名稱。</li>
+                        <li><strong>網路資訊：</strong>連線至 EOS 以及讓玩家彼此連線所需的 IP 位址與其他連線資料。</li>
+                        <li><strong>房間（大廳）資訊：</strong>房間標題、房間代碼、遊戲模式、地圖名稱、房主顯示名稱、地區、公開或私人設定、房間狀態、玩家人數及網路通訊協定版本。預設地區是依據您的系統地區設定與時區在您的電腦上推估，房主可以變更。</li>
+                    </ul>
+
+                    <h3>2.2 其他玩家可以看到的資訊</h3>
+                    <ul>
+                        <li><strong>公開房間</strong>會顯示於遊戲內的房間列表，其他玩家可以看到房間標題、房主顯示名稱、遊戲模式、地圖、地區及玩家人數。</li>
+                        <li><strong>私人房間</strong>不會顯示於房間列表，但任何知道房間代碼的人都可以找到並加入。</li>
+                        <li><strong>同一房間內的玩家</strong>會收到您的顯示名稱以及遊戲資料，例如您選擇的顏色、隊伍、準備狀態、位置與移動、操作、傷害、分數、投票及連線延遲（Ping）。</li>
+                        <li><strong>EOS 識別碼：</strong>EOS 提供的房間資訊包含房主的 EOS 產品使用者 ID，這些 ID 用於讓玩家連線，因此其他玩家的遊戲用戶端可能會收到您的 ID。</li>
+                        <li>多人遊戲由其中一位玩家擔任房主。線上多人遊戲設定為透過 EOS 伺服器中繼遊戲資料，而非讓玩家直接連線，<strong>以避免向其他玩家顯示您的 IP 位址</strong>。</li>
+                    </ul>
+                    <p>請勿在暱稱或房間標題中填寫個人資料。</p>
+
+                    <h3>2.3 區域網路（LAN）多人遊戲</h3>
+                    <p>區域網路遊戲不使用 EOS。房主與每位加入的玩家直接連線，雙方可以看到彼此的網路位址。您的顯示名稱與遊戲資料會傳送給其他玩家。區域網路房間代碼包含房主的 IP 位址、連接埠號碼及隨機房間金鑰，請只分享給您想一起遊玩的人。</p>
+
+                    <h3>2.4 Steam 功能</h3>
+                    <p>當您透過 Steam 遊玩時，本遊戲會將 Steam 用於下列功能：</p>
+                    <ul>
+                        <li>讀取您的 Steam ID 與個人檔案名稱；</li>
+                        <li>成就與遊戲統計資料（由 Steam 儲存）；</li>
+                        <li>好友邀請（邀請內容包含房間代碼）；</li>
+                        <li>透過 Steam 輸入偵測控制器；</li>
+                        <li>Steam 工作坊。若您上傳自訂地圖，地圖中包含的檔案（含任何音訊檔）、標題、說明、預覽圖片及瀏覽權限設定會傳送給 Steam。瀏覽與下載工作坊物品時，會從 Steam 取得資料與縮圖。</li>
+                    </ul>
+
+                    <h3>2.5 儲存在您電腦上的資訊</h3>
+                    <p>本遊戲會儲存設定、存檔資料、遊玩統計、自訂地圖、多人遊戲檔案（暱稱、顏色及近期合作模式結果，其中包含與您一起遊玩的玩家顯示名稱與擊殺數）以及診斷記錄檔（可能包含您的 Steam 個人檔案名稱）。這些檔案儲存在您的電腦上，本遊戲不會將其傳送給 SkagoGames。</p>
+
+                    <h3>2.6 當您聯絡我們時</h3>
+                    <p>如果您寄送電子郵件給我們，我們會收到您的電子郵件地址以及您在信件內容或附件中提供的資訊。</p>
+                </section>
+
+                <section>
+                    <h2>3. 資訊的使用方式與依據</h2>
+                    <ul>
+                        <li>讓您不必註冊帳號即可登入線上服務。</li>
+                        <li>列出、建立及加入多人遊戲房間。</li>
+                        <li>讓玩家連線並維持遊戲進程同步。</li>
+                        <li>提供您使用的 Steam 功能。</li>
+                        <li>回覆您的問題、錯誤回報及隱私權相關請求。</li>
+                    </ul>
+                    <p>在適用歐盟或英國《一般資料保護規則》（GDPR）等法律的情況下，我們的處理依據為：提供本遊戲及您所要求功能之必要（履行契約）、我們營運與保護本遊戲及回覆詢問的正當利益，以及遵守法律義務。</p>
+                </section>
+
+                <section>
+                    <h2>4. 第三方服務與資訊揭露</h2>
+                    <p>下列服務供應商依其自身的條款與隱私權政策處理資訊，使本遊戲的功能得以運作。其軟體亦可能依該等政策所述蒐集技術資訊。</p>
+                    <ul>
+                        <li><strong>Epic Online Services（Epic Games, Inc. 及其關係企業）</strong>：用於登入、大廳及中繼網路連線。<a href="https://www.epicgames.com/site/en-US/privacy-policy" target="_blank" rel="noopener noreferrer">Epic Games 隱私權政策</a></li>
+                        <li><strong>Steam（Valve Corporation）</strong>：用於平台功能。<a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener noreferrer">Steam 隱私權政策</a></li>
+                    </ul>
+                    <p>除上述服務供應商及前述其他玩家外，除非法律要求，我們不會向他人揭露您的資訊。</p>
+                </section>
+
+                <section>
+                    <h2>5. 跨境傳輸</h2>
+                    <p>Epic、Valve 及其他玩家可能位於您所在國家或地區以外，因此您的資訊可能在境外處理，而當地的資料保護法律可能有所不同。關於這些供應商採取的保護措施，請參閱其隱私權政策。</p>
+                </section>
+
+                <section>
+                    <h2>6. 保存與刪除</h2>
+                    <ul>
+                        <li>線上房間為暫時性的。房主離開時房間即關閉；若遊戲或連線意外中斷，房間可能需要稍候片刻才會消失。</li>
+                        <li>Epic 依其自身的隱私權政策與保存做法保留 EOS 識別碼及服務資料。</li>
+                        <li>您電腦上的檔案會一直保留，直到您刪除為止。在 Windows 上，它們位於 <code>%APPDATA%\Godot\app_userdata\Torizon Telecom\</code>。解除安裝本遊戲可能不會移除此資料夾，刪除該資料夾也會一併刪除您儲存的遊戲進度。</li>
+                        <li>在 Windows 上，解除安裝本遊戲不會移除 EOS Device ID 憑證，刪除上述資料夾也可能無法將其移除。本遊戲目前沒有刪除該憑證的選項。如需要求刪除 EOS 資料，請聯絡我們。</li>
+                        <li>Steam 持有的資料（包括成就與工作坊上傳內容）透過您的 Steam 帳號並依 Valve 的政策管理。</li>
+                        <li>我們僅在處理您的請求及履行法律義務所需的期間內保存電子郵件。</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>7. 您的權利與選擇</h2>
+                    <p>依您的居住地，您可能有權要求查閱、更正、刪除您的個人資料或取得其複本，限制或反對該等資料的處理，並向當地資料保護主管機關提出申訴。</p>
+                    <p>如欲提出請求，請透過下方地址聯絡我們。我們可能需要一些資訊以核實您的請求。針對 Epic 或 Valve 持有的資料，您也可以直接聯絡他們。不使用線上多人遊戲即可避免透過 EOS 進行的處理。</p>
+                </section>
+
+                <section>
+                    <h2>8. 兒童隱私</h2>
+                    <p>本遊戲並非以未滿 13 歲的兒童為對象（若您所在地區的數位同意最低年齡更高，則以該年齡為準），我們不會在知情的情況下蒐集其個人資料。若您認為有兒童透過本遊戲提供了個人資料，請聯絡我們。</p>
+                </section>
+
+                <section>
+                    <h2>9. 安全性</h2>
+                    <p>我們將本遊戲處理的資訊限制在功能所需的範圍內。任何資料傳輸或儲存方式都無法做到完全安全，因此我們無法保證絕對安全。</p>
+                </section>
+
+                <section>
+                    <h2>10. 本政策的變更</h2>
+                    <p>隨著本遊戲的變動，我們可能更新本隱私權政策。更新後的版本將公布於本頁面，並註明新的生效日期。</p>
+                </section>
+
+                <section>
+                    <h2>11. 聯絡我們</h2>
+                    <p><strong>開發者：</strong>SkagoGames<br><strong>電子郵件：</strong><a href="mailto:jacksoworld@naver.com">jacksoworld@naver.com</a></p>
+                </section>
+            </div>
+            </div>
+
+            <div data-l="ru" lang="ru" hidden>
+            <header class="privacy-header">
+                <p class="eyebrow">TELECOM / LEGAL</p>
+                <h1>Политика конфиденциальности Torizon Telecom</h1>
+                <p class="effective-date">Дата вступления в силу: 27 ноября 2026 г.</p>
+            </header>
+
+            <div class="privacy-content">
+                <section>
+                    <p><strong>Torizon Telecom</strong> (далее — «Игра») — это шутер от первого лица с трёхмерной текстовой графикой, разработанный <strong>SkagoGames</strong> (далее — «SkagoGames», «мы»). Игра включает одиночный режим, а в полной версии — также многопользовательский режим по интернету и локальной сети.</p>
+                    <p>В этой Политике конфиденциальности объясняется, какая информация обрабатывается во время игры, зачем она обрабатывается, кто её получает и какой у вас есть выбор. Подробнее об Игре можно узнать на <a href="/TorizonTelecom/">странице Torizon Telecom</a> или на <a href="https://store.steampowered.com/app/4599560/Torizon_Telecom/" target="_blank" rel="noopener noreferrer">странице в магазине Steam</a>.</p>
+                </section>
+
+                <section>
+                    <h2>1. Кратко</h2>
+                    <ul>
+                        <li>SkagoGames не использует собственные серверы или базы данных для сбора данных игроков из Игры.</li>
+                        <li>Сетевая игра использует Epic Online Services (EOS). Учётная запись Epic Games не требуется.</li>
+                        <li>В Игре нет рекламы, а также сторонних инструментов рекламной или маркетинговой аналитики.</li>
+                        <li>В Игре нет голосового или текстового чата, и она не записывает звук с вашего микрофона.</li>
+                        <li>Мы не продаём вашу личную информацию и не передаём её для таргетированной рекламы.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>2. Какая информация обрабатывается</h2>
+
+                    <h3>2.1 Сетевая игра (Epic Online Services)</h3>
+                    <p>Игра подключается к EOS только тогда, когда вы используете функции сетевой игры: например, открываете список комнат, создаёте сетевую комнату или присоединяетесь к ней. Одиночная игра, игра по локальной сети (LAN) и демоверсия не выполняют вход в EOS. При использовании сетевых функций обрабатываются следующие данные:</p>
+                    <ul>
+                        <li><strong>Идентификаторы:</strong> анонимные учётные данные Device ID, создаваемые на вашем компьютере с помощью EOS SDK, и идентификатор пользователя продукта EOS (Product User ID), присваиваемый Epic. Они сохраняются между игровыми сеансами.</li>
+                        <li><strong>Отображаемое имя:</strong> имя вашего профиля Steam или, если Steam не используется, никнейм в игре (создаётся автоматически, например «Player1234», и может быть изменён вами).</li>
+                        <li><strong>Сведения об устройстве:</strong> название операционной системы и модели устройства.</li>
+                        <li><strong>Сетевые сведения:</strong> ваш IP-адрес и другие данные о соединении, необходимые для подключения к EOS и соединения игроков друг с другом.</li>
+                        <li><strong>Сведения о комнате (лобби):</strong> название и код комнаты, режим игры, название карты, отображаемое имя хоста, регион, настройка «открытая или закрытая», состояние комнаты, число игроков и версия сетевого протокола. Регион по умолчанию определяется приблизительно на вашем компьютере по региональным настройкам системы и часовому поясу; хост может его изменить.</li>
+                    </ul>
+
+                    <h3>2.2 Что видят другие игроки</h3>
+                    <ul>
+                        <li><strong>Открытые комнаты</strong> отображаются в списке комнат в Игре: другие игроки видят название комнаты, отображаемое имя хоста, режим игры, карту, регион и число игроков.</li>
+                        <li><strong>Закрытые комнаты</strong> не отображаются в списке, но любой, у кого есть код комнаты, может найти её и присоединиться.</li>
+                        <li><strong>Игроки в той же комнате</strong> получают ваше отображаемое имя и игровые данные: выбранный цвет, команду, статус готовности, положение и перемещение, действия, урон, очки, голоса и задержку соединения (пинг).</li>
+                        <li><strong>Идентификаторы EOS:</strong> сведения о комнате, предоставляемые EOS, содержат идентификатор пользователя продукта EOS хоста, а эти идентификаторы используются для соединения игроков, поэтому игровые клиенты других игроков могут получать ваш идентификатор.</li>
+                        <li>В многопользовательской игре один из игроков выступает хостом. Сетевая игра настроена так, чтобы игровой трафик передавался через ретрансляционные серверы EOS, без прямого соединения игроков, <strong>чтобы ваш IP-адрес не показывался другим игрокам</strong>.</li>
+                    </ul>
+                    <p>Пожалуйста, не указывайте личную информацию в никнейме или названии комнаты.</p>
+
+                    <h3>2.3 Игра по локальной сети (LAN)</h3>
+                    <p>Игра по локальной сети не использует EOS. Хост и каждый присоединившийся игрок соединяются напрямую и могут видеть сетевые адреса друг друга. Ваше отображаемое имя и игровые данные отправляются другим игрокам. Код комнаты в локальной сети содержит IP-адрес хоста, номер порта и случайный ключ комнаты, поэтому сообщайте его только тем, с кем хотите играть.</p>
+
+                    <h3>2.4 Функции Steam</h3>
+                    <p>Если вы играете через Steam, Игра использует Steam для следующих функций:</p>
+                    <ul>
+                        <li>чтение вашего Steam ID и имени профиля;</li>
+                        <li>достижения и игровая статистика, которые хранятся в Steam;</li>
+                        <li>приглашения друзей (приглашение содержит код комнаты);</li>
+                        <li>определение контроллеров через Steam Input;</li>
+                        <li>Мастерская Steam. Если вы загружаете пользовательскую карту, в Steam отправляются включённые в неё файлы (в том числе аудиофайлы), название, описание, изображение для предпросмотра и настройка видимости. При просмотре и загрузке предметов Мастерской из Steam получаются данные и миниатюры.</li>
+                    </ul>
+
+                    <h3>2.5 Информация, хранящаяся на вашем компьютере</h3>
+                    <p>Игра сохраняет настройки, сохранения, игровую статистику, пользовательские карты, ваш профиль сетевой игры (никнейм, цвет и результаты недавних совместных игр, включая отображаемые имена и число уничтоженных противников игроков, с которыми вы играли) и файлы диагностических журналов (они могут содержать имя вашего профиля Steam). Эти файлы хранятся на вашем компьютере, и Игра не отправляет их SkagoGames.</p>
+
+                    <h3>2.6 Когда вы связываетесь с нами</h3>
+                    <p>Если вы пишете нам по электронной почте, мы получаем ваш адрес и всё, что вы включили в письмо или вложения.</p>
+                </section>
+
+                <section>
+                    <h2>3. Как и на каком основании используется информация</h2>
+                    <ul>
+                        <li>Чтобы выполнять вход в сетевые службы без регистрации учётной записи.</li>
+                        <li>Чтобы показывать список комнат, создавать их и присоединяться к ним.</li>
+                        <li>Чтобы соединять игроков и синхронизировать игровой процесс.</li>
+                        <li>Чтобы предоставлять используемые вами функции Steam.</li>
+                        <li>Чтобы отвечать на ваши вопросы, сообщения об ошибках и запросы о персональных данных.</li>
+                    </ul>
+                    <p>Если применяются такие законы, как Общий регламент по защите данных (GDPR) ЕС или Великобритании, мы обрабатываем данные на основании необходимости предоставить Игру и запрошенные вами функции (исполнение договора), наших законных интересов в обеспечении работы и защиты Игры и в ответах на обращения, а также соблюдения юридических обязательств.</p>
+                </section>
+
+                <section>
+                    <h2>4. Сторонние сервисы и раскрытие информации</h2>
+                    <p>Следующие поставщики обрабатывают информацию для работы функций Игры в соответствии с собственными условиями и политиками конфиденциальности. Их программное обеспечение также может собирать техническую информацию, как описано в этих политиках.</p>
+                    <ul>
+                        <li><strong>Epic Online Services (Epic Games, Inc. и аффилированные лица)</strong> — вход, лобби и передача сетевых данных через ретрансляторы: <a href="https://www.epicgames.com/site/en-US/privacy-policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Epic Games</a></li>
+                        <li><strong>Steam (Valve Corporation)</strong> — функции платформы: <a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Steam</a></li>
+                    </ul>
+                    <p>Помимо этих поставщиков и других игроков, как описано выше, мы не раскрываем вашу информацию третьим лицам, если этого не требует закон.</p>
+                </section>
+
+                <section>
+                    <h2>5. Трансграничная передача</h2>
+                    <p>Epic, Valve и другие игроки могут находиться не в вашей стране, поэтому ваша информация может обрабатываться за пределами вашей страны, где законы о защите данных могут отличаться. О применяемых поставщиками мерах защиты читайте в их политиках конфиденциальности.</p>
+                </section>
+
+                <section>
+                    <h2>6. Хранение и удаление</h2>
+                    <ul>
+                        <li>Сетевые комнаты временные. Комната закрывается, когда хост её покидает; если игра или соединение прервались неожиданно, комната может исчезнуть не сразу.</li>
+                        <li>Epic хранит идентификаторы EOS и данные сервиса в соответствии со своей политикой конфиденциальности и порядком хранения.</li>
+                        <li>Файлы на вашем компьютере сохраняются, пока вы их не удалите. В Windows они находятся в папке <code>%APPDATA%\Godot\app_userdata\Torizon Telecom\</code>. При удалении Игры эта папка может остаться, а удаление папки также удалит сохранённый игровой прогресс.</li>
+                        <li>В Windows удаление Игры не удаляет учётные данные EOS Device ID, и удаление указанной выше папки тоже может их не удалить. Сейчас в Игре нет функции для их удаления. Чтобы запросить удаление данных EOS, свяжитесь с нами.</li>
+                        <li>Данные, которые хранит Steam, включая достижения и загрузки в Мастерскую, управляются через вашу учётную запись Steam и в соответствии с правилами Valve.</li>
+                        <li>Мы храним письма только столько, сколько нужно для обработки вашего обращения и выполнения юридических обязательств.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>7. Ваши права и выбор</h2>
+                    <p>В зависимости от места проживания у вас может быть право запросить доступ к своей личной информации, её исправление, удаление или копию, ограничить её обработку или возразить против неё, а также подать жалобу в местный орган по защите данных.</p>
+                    <p>Чтобы направить запрос, напишите нам по адресу ниже. Нам могут понадобиться сведения для проверки запроса. По поводу данных, которые хранят Epic или Valve, вы также можете обратиться к ним напрямую. Если не пользоваться сетевой игрой, обработки через EOS не будет.</p>
+                </section>
+
+                <section>
+                    <h2>8. Конфиденциальность детей</h2>
+                    <p>Игра не предназначена для детей младше 13 лет (или младше более высокого минимального возраста цифрового согласия, действующего там, где вы живёте), и мы сознательно не собираем их личную информацию. Если вы считаете, что ребёнок предоставил личную информацию через Игру, свяжитесь с нами.</p>
+                </section>
+
+                <section>
+                    <h2>9. Безопасность</h2>
+                    <p>Мы ограничиваем обрабатываемую Игрой информацию тем, что нужно для её функций. Ни один способ передачи или хранения данных не является полностью безопасным, поэтому мы не можем гарантировать абсолютную безопасность.</p>
+                </section>
+
+                <section>
+                    <h2>10. Изменения политики</h2>
+                    <p>Мы можем обновлять эту Политику конфиденциальности по мере изменения Игры. Обновлённая версия будет опубликована на этой странице с новой датой вступления в силу.</p>
+                </section>
+
+                <section>
+                    <h2>11. Контакты</h2>
+                    <p><strong>Разработчик:</strong> SkagoGames<br><strong>Эл. почта:</strong> <a href="mailto:jacksoworld@naver.com">jacksoworld@naver.com</a></p>
+                </section>
+            </div>
+            </div>
         </article>
     </main>
 
     <footer class="container"><a href="/TorizonTelecom/">TORIZON TELECOM</a><span>SkagoGames 2026. made in Skago.</span></footer>
+    <script>
+        const titles = {
+            en: 'Privacy Policy',
+            ko: '개인정보 처리방침',
+            ja: 'プライバシーポリシー',
+            'zh-Hans': '隐私政策',
+            'zh-Hant': '隱私權政策',
+            ru: 'Политика конфиденциальности'
+        };
+        function setLanguage(language) {
+            document.documentElement.lang = language;
+            document.querySelectorAll('[data-l]').forEach(element => {
+                element.hidden = element.dataset.l !== language;
+            });
+            document.querySelectorAll('[data-language]').forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.language === language));
+            });
+            document.title = 'Torizon Telecom — ' + titles[language];
+        }
+        function detectLanguage(tag) {
+            const value = (tag || '').toLowerCase();
+            if (value.startsWith('ko')) return 'ko';
+            if (value.startsWith('ja')) return 'ja';
+            if (value.startsWith('ru')) return 'ru';
+            if (value.startsWith('zh')) return !value.includes('hans') && /hant|-tw|-hk|-mo/.test(value) ? 'zh-Hant' : 'zh-Hans';
+            return 'en';
+        }
+        document.querySelectorAll('[data-language]').forEach(button => {
+            button.addEventListener('click', () => {
+                const language = button.dataset.language;
+                setLanguage(language);
+                try {
+                    localStorage.setItem('torizon-privacy-language', language);
+                    // 게임 소개 페이지는 한국어·영어만 지원하므로 두 언어만 공유한다
+                    if (language === 'ko' || language === 'en') localStorage.setItem('torizon-telecom-language', language);
+                } catch {}
+            });
+        });
+
+        let chosenLanguage, siteLanguage;
+        try {
+            chosenLanguage = localStorage.getItem('torizon-privacy-language');
+            siteLanguage = localStorage.getItem('torizon-telecom-language');
+        } catch {}
+        const browserLanguage = detectLanguage(navigator.language);
+        // 이 페이지에서 고른 언어 → 브라우저의 일·중·러 → 게임 소개 페이지에서 쓰던 한·영 → 브라우저 언어
+        if (Object.hasOwn(titles, chosenLanguage)) setLanguage(chosenLanguage);
+        else if (browserLanguage !== 'ko' && browserLanguage !== 'en') setLanguage(browserLanguage);
+        else setLanguage(siteLanguage === 'ko' || siteLanguage === 'en' ? siteLanguage : browserLanguage);
+    </script>
 </body>
 </html>
