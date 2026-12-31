@@ -1,0 +1,31 @@
+{% if paginator.total_pages > 1 %}
+<nav class="archive-pagination" aria-label="페이지 이동">
+  {% assign current = paginator.page %}
+  {% assign window_start = current | minus: 2 %}
+  {% assign window_end = current | plus: 2 %}
+  {% assign gap_before = current | minus: 3 %}
+  {% assign gap_after = current | plus: 3 %}
+  {% for num in (1..paginator.total_pages) %}
+    {% if num == 1 %}{% assign page_path = '/post/' %}{% else %}{% assign page_path = site.paginate_path | replace: ':num', num | append: '/' %}{% endif %}
+    {% assign page_link = page_path | relative_url | append: '#posts' %}
+    {% if num == 1 and current > 1 %}
+      {% assign prev = current | minus: 1 %}
+      {% if prev == 1 %}{% assign prev_path = '/post/' %}{% else %}{% assign prev_path = site.paginate_path | replace: ':num', prev | append: '/' %}{% endif %}
+      <a href="{{ prev_path | relative_url }}#posts" rel="prev">← 이전</a>
+    {% endif %}
+    {% if num == current %}
+      <a href="{{ page_link }}" aria-label="{{ num }}페이지" aria-current="page">{{ num }}</a>
+    {% elsif num == 1 or num == paginator.total_pages %}
+      <a href="{{ page_link }}" aria-label="{{ num }}페이지">{{ num }}</a>
+    {% elsif num >= window_start and num <= window_end %}
+      <a href="{{ page_link }}" aria-label="{{ num }}페이지">{{ num }}</a>
+    {% elsif num == gap_before or num == gap_after %}
+      <span>…</span>
+    {% endif %}
+  {% endfor %}
+  {% if current < paginator.total_pages %}
+    {% assign next = current | plus: 1 %}
+    <a href="{{ site.paginate_path | replace: ':num', next | append: '/' | relative_url }}#posts" rel="next">다음 →</a>
+  {% endif %}
+</nav>
+{% endif %}

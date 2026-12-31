@@ -278,3 +278,10 @@ body { background: var(--theme-background); transition: background-color 1.2s; }
   .view-switch button { flex: 1; }
   .about-page, .archive-page { overflow-wrap: anywhere; }
 }
+
+/* 목록 페이지 이동 */
+.archive-pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 40px; font-size: 14px; }
+.archive-pagination a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border-color); border-radius: 7px; color: #c2cbd4; text-decoration: none; }
+.archive-pagination a:hover { border-color: var(--theme-accent); color: var(--theme-accent); }
+.archive-pagination a[aria-current] { background: var(--theme-accent); border-color: var(--theme-accent); color: #07121a; font-weight: 700; }
+.archive-pagination span { color: #7f94a8; }

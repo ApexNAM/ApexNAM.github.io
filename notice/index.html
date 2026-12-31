@@ -12,7 +12,7 @@ title: "공지사항 Notifications"
         Specific news will be uploaded here.
       </p></div><div class="archive-brand archive-logo-scene" data-logo-scene data-logo-mode="showcase" data-model="{{ '/assets/SkagoGames_Logo_ThreeD.gltf' | relative_url }}" role="img" aria-label="떠다니는 SkagoGames 3D 로고"><img class="logo-fallback" src="{{ '/srcs/logos/SkagoGames_NewLogo_2026_W.png' | relative_url }}" alt=""></div></div>
   <div class="archive-toolbar"><span>공지 Notice</span><div class="view-switch" role="group" aria-label="공지사항 보기 방식"><button type="button" data-view="gallery" aria-pressed="false">▦ 갤러리</button><button type="button" data-view="list" aria-pressed="true">☰ 리스트</button></div></div>
-  <div class="journal-collection" data-post-collection data-layout="list">
+  <div class="journal-collection" data-post-collection data-page-size="9" data-layout="list">
     {% for post in site.categories.notification %}
       {% include post-card.html %}
     {% endfor %}

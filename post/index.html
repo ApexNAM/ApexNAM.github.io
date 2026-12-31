@@ -5,12 +5,13 @@ description: "SkagoGames의 개발일지, 후기, 그리고 일상."
 ---
 <section class="page-width home-section archive-page" data-post-browser>
   <div class="section-header"><div><h1>게시글 POST</h1><p class="archive-description">개발일지, 후기 등 다양한 게시글을 보실 수 있습니다.<br>이곳에서 저희의 경험과 근황을 전달받을 수 있지만, SNS 내 소식이 더 빠를 수 있습니다.<br><br>You can find various posts such as development diaries and reviews.<br>You can receive our experiences and updates here, but news on social media may be faster.</p></div><div class="archive-brand archive-logo-scene" data-logo-scene data-logo-mode="showcase" data-model="{{ '/assets/SkagoGames_Logo_ThreeD.gltf' | relative_url }}" role="img" aria-label="떠다니는 SkagoGames 3D 로고"><img class="logo-fallback" src="{{ '/srcs/logos/SkagoGames_NewLogo_2026_W.png' | relative_url }}" alt=""></div></div>
-  <div class="archive-toolbar"><span>{{ site.posts.size }}개의 이야기 / POSTS</span><div class="view-switch" role="group" aria-label="포스트 보기 방식"><button type="button" data-view="gallery" aria-pressed="true">▦ 갤러리</button><button type="button" data-view="list" aria-pressed="false">☰ 리스트</button></div></div>
+  <div class="archive-toolbar" id="posts"><span>{{ site.posts.size }}개의 이야기 / POSTS · {{ paginator.page }} / {{ paginator.total_pages }} 페이지</span><div class="view-switch" role="group" aria-label="포스트 보기 방식"><button type="button" data-view="gallery" aria-pressed="true">▦ 갤러리</button><button type="button" data-view="list" aria-pressed="false">☰ 리스트</button></div></div>
   <div class="journal-collection" data-post-collection data-layout="gallery">
-    {% for post in site.posts %}
+    {% for post in paginator.posts %}
       {% include post-card.html %}
     {% endfor %}
   </div>
+  {% include pagination.html %}
 </section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <script type="module" src="{{ '/assets/js/logo-3d.js' | relative_url }}"></script>
